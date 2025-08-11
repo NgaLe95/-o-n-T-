@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Game Đoán Từ</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa, #e0f7fa);
+        text-align: center;
+        padding: 30px;
+        color: #333;
+    }
+    h1 {
+        color: #00796b;
+    }
+    #word-display {
+        font-size: 28px;
+        letter-spacing: 6px;
+        margin: 20px 0;
+    }
+    button {
+        background-color: #ff9800;
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        margin: 5px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #e68900;
+    }
+    input {
+        padding: 10px;
+        font-size: 16px;
+        margin: 10px;
+        border: 2px solid #00796b;
+        border-radius: 6px;
+    }
+    #message {
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎯 Game Đoán Từ 🎯</h1>
+<div id="word-display"></div>
+<input type="text" id="guess" placeholder="Nhập câu trả lời...">
+<button onclick="checkGuess()">Đoán</button>
+<button onclick="revealLetter()">Gợi ý chữ</button>
+<button onclick="newGame()">Từ mới</button>
+<div id="message"></div>
+
+<script>
+const words = [
+    "Shape my life",
+    "Positive mindset",
+    "Moral compass",
+    "Life principles",
+    "Ethical Behavior",
+    "Lead by example",
+    "Build Trust",
+    "Respect others",
+    "Inspire change",
+    "Make a difference"
+];
+
+let chosenWord = "";
+let displayedWord = "";
+
+function newGame() {
+    chosenWord = words[Math.floor(Math.random() * words.length)].toUpperCase();
+    displayedWord = chosenWord.replace(/[A-Z]/g, "_");
+    updateDisplay();
+    document.getElementById("message").textContent = "";
+    document.getElementById("guess").value = "";
+}
+
+function updateDisplay() {
+    document.getElementById("word-display").textContent = displayedWord.split("").join(" ");
+}
+
+function revealLetter() {
+    let hiddenIndexes = [];
+    for (let i = 0; i < chosenWord.length; i++) {
+        if (displayedWord[i] === "_" && chosenWord[i] !== " ") {
+            hiddenIndexes.push(i);
+        }
+    }
+    if (hiddenIndexes.length > 0) {
+        let randomIndex = hiddenIndexes[Math.floor(Math.random() * hiddenIndexes.length)];
+        displayedWord = displayedWord.substring(0, randomIndex) + chosenWord[randomIndex] + displayedWord.substring(randomIndex + 1);
+        updateDisplay();
+    }
+}
+
+function checkGuess() {
+    let guess = document.getElementById("guess").value.toUpperCase().trim();
+    if (guess === chosenWord) {
+        document.getElementById("message").textContent = "🎉 Chính xác! Bạn đã đoán đúng!";
+        document.getElementById("message").style.color = "green";
+    } else {
+        document.getElementById("message").textContent = "❌ Sai rồi, thử lại nhé!";
+        document.getElementById("message").style.color = "red";
+    }
+}
+
+newGame();
+</script>
+
+</body>
+</html>
